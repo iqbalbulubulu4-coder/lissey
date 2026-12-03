@@ -1,0 +1,882 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Dizayn sistemi — MÜBARİZ LİSEYİ
+   Palitra: dərin mavi-qara (ink), isti kağız (irmik), prestijli qızıl,
+   ikinci struktural rəng kimi dərin firuzəyi.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-ink: #0b1117;
+  --color-ink-800: #101923;
+  --color-ink-700: #17222d;
+  --color-ink-600: #223040;
+  --color-paper: #f5f2ea;
+  --color-paper-2: #ece7db;
+  --color-paper-3: #e2dccd;
+  --color-gold: #a87c39;
+  --color-gold-2: #c79a4e;
+  --color-gold-3: #ddbb7d;
+  --color-teal: #125049;
+  --color-slate: #565f6a;
+  --color-mist: #9aa5b1;
+  --color-danger: #a4433a;
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 4.5rem;
+  --hairline: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --hairline-dark: color-mix(in srgb, var(--color-paper) 16%, transparent);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 3.9rem;
+  }
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #c4bdae transparent;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  html.is-locked,
+  html.is-locked body {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-gold-3);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-2);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 420;
+    letter-spacing: -0.018em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Çapa nöqtələri üçün navbar hündürlüyü qədər boşluq */
+  [id] {
+    scroll-margin-top: calc(var(--nav-h) + 1.25rem);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c4bdae;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #a9a191;
+  }
+}
+
+/* ---------------------------------- Layout -------------------------------- */
+
+.shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+.section {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.section--tight {
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+.skip-link {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 300;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  transition: top 0.25s var(--ease-out);
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* -------------------------------- Typography ------------------------------ */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  inline-size: 1.75rem;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  flex: none;
+}
+.eyebrow--plain::before {
+  display: none;
+}
+
+.h-hero {
+  font-size: clamp(2.9rem, 9vw, 7.5rem);
+  line-height: 0.98;
+}
+
+.h2 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+}
+
+.h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+}
+
+.lede {
+  font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--color-slate);
+}
+
+.muted {
+  color: var(--color-slate);
+}
+
+.num-index {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--color-gold);
+}
+
+/* --------------------------------- Buttons -------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 1.9rem;
+  font-size: 0.78rem;
+  font-weight: 620;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease-out),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn__icon {
+  transition: transform 0.4s var(--ease-out);
+  flex: none;
+}
+.btn:hover .btn__icon {
+  transform: translateX(4px);
+}
+
+.btn--solid {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn--solid:hover {
+  background: var(--color-ink-700);
+  box-shadow: 0 14px 34px -16px rgba(11, 17, 23, 0.65);
+}
+
+.btn--gold {
+  background: var(--color-gold-2);
+  color: var(--color-ink);
+}
+.btn--gold:hover {
+  background: var(--color-gold-3);
+  box-shadow: 0 14px 34px -16px rgba(199, 154, 78, 0.8);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, currentColor 42%, transparent);
+  color: inherit;
+}
+.btn--ghost:hover {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.btn--paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.btn--paper:hover {
+  background: #fff;
+  box-shadow: 0 14px 34px -16px rgba(11, 17, 23, 0.5);
+}
+
+/* Metin + ox bağlantısı */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 620;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  transition: border-color 0.3s ease;
+}
+.arrow-link svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.arrow-link:hover {
+  border-color: currentColor;
+}
+.arrow-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* -------------------------------- Nav link -------------------------------- */
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 540;
+  letter-spacing: 0.04em;
+  transition: opacity 0.3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  inline-size: 100%;
+  block-size: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-link.is-active {
+  color: var(--color-gold-2);
+}
+
+/* ------------------------- Reveal (JS qapılı animasiya) -------------------- */
+/* SSR HTML həmişə görünür (SEO/a1yya); JS qoşulduqdan sonra aşağıda qalan
+   elementlər gizlənilib scroll zamanı açılır. Yuxarıda olan elementlər
+   dərhal görünür — heç bir "yanıp-sönmə" yoxdur. */
+
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out) var(--reveal-delay, 0s),
+    transform 0.9s var(--ease-out) var(--reveal-delay, 0s);
+}
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Şəkil üçün pərdə (clip) effekti */
+.img-reveal {
+  overflow: hidden;
+}
+.img-reveal > img,
+.img-reveal > .smart-image {
+  transition: transform 1.4s var(--ease-out);
+}
+[data-reveal="pending"].img-reveal > img,
+[data-reveal="pending"].img-reveal > .smart-image {
+  transform: scale(1.12);
+}
+
+/* --------------------------------- Hero ----------------------------------- */
+
+.js [data-hero] {
+  opacity: 0;
+}
+.js [data-hero="up"] {
+  transform: translateY(38px);
+}
+
+.hero-fallback {
+  background:
+    radial-gradient(90% 120% at 78% 8%, #1d2c3a 0%, transparent 55%),
+    radial-gradient(70% 90% at 12% 90%, #14202b 0%, transparent 60%),
+    var(--color-ink);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scroll-cue {
+  inline-size: 1px;
+  block-size: 3.25rem;
+  background: color-mix(in srgb, var(--color-paper) 28%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -100%;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--color-gold-3);
+  animation: cue-drop 2.2s var(--ease-out) infinite;
+}
+@keyframes cue-drop {
+  0% {
+    top: -100%;
+  }
+  55% {
+    top: 100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* -------------------------------- Marquee --------------------------------- */
+
+.marquee {
+  overflow: hidden;
+  user-select: none;
+}
+.marquee__track {
+  display: flex;
+  inline-size: max-content;
+  animation: marquee-scroll var(--marquee-duration, 46s) linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------- Skeleton --------------------------------- */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border-radius: 4px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-paper) 75%, transparent),
+    transparent
+  );
+  animation: skeleton-shimmer 1.7s ease-in-out infinite;
+}
+.skeleton--dark {
+  background: var(--color-ink-700);
+}
+.skeleton--dark::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-paper) 10%, transparent),
+    transparent
+  );
+}
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ------------------------------ Overlay/Modal ------------------------------ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--color-ink) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: overlay-in 0.32s ease both;
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.overlay__panel {
+  animation: panel-in 0.5s var(--ease-out) both;
+  max-block-size: 92dvh;
+  overflow: auto;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+}
+
+.overlay__close {
+  position: absolute;
+  top: clamp(0.9rem, 2.5vw, 1.6rem);
+  right: clamp(0.9rem, 2.5vw, 1.6rem);
+  z-index: 5;
+  inline-size: 2.9rem;
+  block-size: 2.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 30%, transparent);
+  color: var(--color-paper);
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.3s var(--ease-out);
+}
+.overlay__close:hover {
+  background: var(--color-ink);
+  transform: rotate(90deg);
+}
+
+/* -------------------------------- Carousel -------------------------------- */
+
+.embla {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-inline: calc(var(--slide-gap) / -2);
+}
+.embla__slide {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  padding-inline: calc(var(--slide-gap) / 2);
+}
+
+/* Nəticə karuseli slaydları — həssas ölçülgələr */
+.embla__slide--result {
+  flex-basis: 84%;
+}
+@media (min-width: 640px) {
+  .embla__slide--result {
+    flex-basis: 46%;
+  }
+}
+@media (min-width: 1024px) {
+  .embla__slide--result {
+    flex-basis: 31.5%;
+  }
+}
+
+/* ---------------------------------- Form ---------------------------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.field__label {
+  font-size: 0.7rem;
+  font-weight: 640;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+.field__input,
+.field__select {
+  inline-size: 100%;
+  background: #fdfcf9;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-ink);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.field__input::placeholder {
+  color: color-mix(in srgb, var(--color-slate) 55%, transparent);
+}
+.field__input:focus,
+.field__select:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 18%, transparent);
+}
+.field__input.is-invalid,
+.field__select.is-invalid {
+  border-color: var(--color-danger);
+}
+.field__error {
+  font-size: 0.78rem;
+  color: var(--color-danger);
+}
+
+/* ------------------------------ Page header ------------------------------- */
+
+.page-header {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-paper);
+  background:
+    radial-gradient(110% 150% at 85% -20%, #1e3040 0%, transparent 58%),
+    radial-gradient(80% 100% at 5% 110%, #142430 0%, transparent 55%),
+    var(--color-ink);
+  padding-top: calc(var(--nav-h) + clamp(3.5rem, 8vw, 6.5rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+/* -------------------------------- Footer ---------------------------------- */
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 420;
+  font-size: clamp(3rem, 12.5vw, 10.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-paper) 20%, transparent);
+  user-select: none;
+}
+
+.back-to-top {
+  inline-size: 3.1rem;
+  block-size: 3.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-dark);
+  display: grid;
+  place-items: center;
+  color: var(--color-paper);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s var(--ease-out);
+}
+.back-to-top:hover {
+  background: var(--color-gold-2);
+  border-color: var(--color-gold-2);
+  color: var(--color-ink);
+  transform: translateY(-4px);
+}
+
+/* --------------------------- Utility helpers ------------------------------ */
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+.hairline-t-dark {
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------------------- Sözlərə bölünmüş başlıqlar ------------------------ */
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: bottom;
+}
+.split-word__inner {
+  display: inline-block;
+  will-change: transform;
+}
+[data-split] .split-word__inner {
+  transition: transform 1s var(--ease-out) var(--word-delay, 0s);
+}
+[data-split="pending"] .split-word__inner {
+  transform: translateY(115%);
+}
+[data-split="visible"] .split-word__inner {
+  transform: translateY(0);
+}
+[data-split].is-arming .split-word__inner,
+[data-reveal].is-arming {
+  transition: none !important;
+}
+
+/* --------------------------- Köməkçi komponentlər ------------------------- */
+
+.btn--sm {
+  padding: 0.72rem 1.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.menu-item {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: menu-item-in 0.6s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 55ms + 80ms);
+}
+@keyframes menu-item-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Video önizləmə kartı */
+.video-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-ink-700);
+  cursor: pointer;
+  isolation: isolate;
+}
+.video-card video {
+  transition: transform 1.4s var(--ease-out), opacity 0.6s ease;
+}
+.video-card:hover video {
+  transform: scale(1.045);
+}
+.video-card__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.video-card__play span {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(4.2rem, 8vw, 5.6rem);
+  block-size: clamp(4.2rem, 8vw, 5.6rem);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  color: var(--color-ink);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  transition: transform 0.5s var(--ease-out), background 0.35s ease;
+}
+.video-card:hover .video-card__play span {
+  transform: scale(1.08);
+  background: var(--color-gold-3);
+}
+.video-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 23, 0.05) 0%,
+    rgba(11, 17, 23, 0.12) 55%,
+    rgba(11, 17, 23, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+/* Xəbər kartı */
+.news-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fdfcf9;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  overflow: hidden;
+  transition:
+    transform 0.55s var(--ease-out),
+    box-shadow 0.55s var(--ease-out),
+    border-color 0.4s ease;
+}
+.news-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  box-shadow: 0 30px 60px -40px rgba(11, 17, 23, 0.45);
+}
+.news-card__media img {
+  transition: transform 1.2s var(--ease-out);
+}
+.news-card:hover .news-card__media img {
+  transform: scale(1.06);
+}
+.news-card__fallback {
+  background:
+    radial-gradient(90% 120% at 85% 0%, #1c2b39 0%, transparent 60%),
+    var(--color-ink-800);
+}
+
+/* İmtahan sətri */
+.exam-row {
+  transition: background-color 0.4s ease;
+}
+.exam-row:hover {
+  background: color-mix(in srgb, var(--color-paper-2) 70%, transparent);
+}
+
+/* Modal/qalereya şəkli */
+.lightbox-img {
+  animation: lightbox-in 0.45s var(--ease-out) both;
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Statistika rəqəmi */
+.stat-number {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 420;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-size: clamp(3.4rem, 7vw, 5.6rem);
+  color: var(--color-ink);
+}
+
+/* --------------------------- Azaldılmış hərəkət -------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-split] .split-word__inner {
+    transform: none !important;
+  }
+  .js [data-hero],
+  .js [data-hero="up"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee__track {
+    animation: none !important;
+  }
+}
